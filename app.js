@@ -1,0 +1,48 @@
+// ===== Настройки (заполняются при запуске) =====
+const METRIKA_ID = 0;      // номер счётчика Яндекс Метрики, например 98765432
+
+// Заказы принимает Яндекс Форма (встроена в блок #order).
+// Прежняя версия со своей формой и Робокассой лежит в папке backup-own-form.
+
+const $ = (s, el = document) => el.querySelector(s);
+const goal = name => { try { if (METRIKA_ID && window.ym) ym(METRIKA_ID, "reachGoal", name); } catch (e) {} };
+
+// ----- Метрика -----
+if (METRIKA_ID) {
+  (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) }; m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a) })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  ym(METRIKA_ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+}
+
+// ----- Плашка cookies -----
+const cookie = $("#cookie");
+if (!localStorage.getItem("cookie_ok")) cookie.hidden = false;
+$("#cookieOk").onclick = () => { localStorage.setItem("cookie_ok", "1"); cookie.hidden = true; };
+
+// ----- Видео в карточках играют, только когда видны -----
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+}), { threshold: 0.4 });
+document.querySelectorAll(".card video").forEach(v => io.observe(v));
+
+// ----- Кнопки «Заказать» ведут к форме -----
+document.querySelectorAll("[data-service]").forEach(b => b.addEventListener("click", () => {
+  goal("choose_" + b.dataset.service);
+  $("#order").scrollIntoView({ behavior: "smooth" });
+}));
+
+// ----- Отправка Яндекс Формы (сообщение из iframe) -----
+window.addEventListener("message", e => {
+  if (e.origin !== "https://forms.yandex.ru") return;
+  const d = typeof e.data === "string" ? e.data : JSON.stringify(e.data || "");
+  if (/submit|sent|success/i.test(d)) goal("lead");
+});
+
+// ----- Кнопка звука у видео с речью -----
+document.querySelectorAll(".sound").forEach(b => b.addEventListener("click", () => {
+  const v = b.parentElement.querySelector("video");
+  v.muted = !v.muted;
+  if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+  b.setAttribute("aria-pressed", String(!v.muted));
+  b.textContent = v.muted ? "🔊 Со звуком" : "🔇 Без звука";
+}));
