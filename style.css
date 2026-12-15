@@ -156,8 +156,8 @@ details p{color:var(--muted);margin:12px 0 0}
   .hero__cta .link{width:100%;text-align:center}
 }
 .card__media{position:relative}
-.sound{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 14px var(--sans);padding:8px 14px;cursor:pointer}
-.sound[aria-pressed="true"]{background:var(--gold);color:var(--night)}
+.sound{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:var(--gold);color:var(--night);font:700 16px var(--sans);padding:12px 18px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.sound[aria-pressed="true"]{background:rgba(0,0,0,.6);color:#fff}
 /* Яндекс Форма */
 .photo-tips{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 20px;margin:0 0 20px;font-size:15px;color:#e6eaf5}
 .photo-tips ul{margin:8px 0 0;padding-left:18px}

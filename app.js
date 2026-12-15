@@ -42,7 +42,11 @@ window.addEventListener("message", e => {
 document.querySelectorAll(".sound").forEach(b => b.addEventListener("click", () => {
   const v = b.parentElement.querySelector("video");
   v.muted = !v.muted;
-  if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+  if (!v.muted) {
+    // в начале ролика тишина, поэтому сразу переходим к речи (data-speech, секунды)
+    v.currentTime = Number(b.dataset.speech) || 0;
+    v.play().catch(() => {});
+  }
   b.setAttribute("aria-pressed", String(!v.muted));
-  b.textContent = v.muted ? "🔊 Со звуком" : "🔇 Без звука";
+  b.textContent = v.muted ? "🔊 Включить звук" : "🔇 Выключить звук";
 }));
