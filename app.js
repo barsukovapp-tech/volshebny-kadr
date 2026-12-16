@@ -1,5 +1,5 @@
 // ===== Настройки (заполняются при запуске) =====
-const METRIKA_ID = 0;      // номер счётчика Яндекс Метрики, например 98765432
+const METRIKA_ID = 115136299;
 
 // Заказы принимает Яндекс Форма (встроена в блок #order).
 // Прежняя версия со своей формой и Робокассой лежит в папке backup-own-form.
@@ -34,8 +34,10 @@ document.querySelectorAll("[data-service]").forEach(b => b.addEventListener("cli
 // ----- Отправка Яндекс Формы (сообщение из iframe) -----
 window.addEventListener("message", e => {
   if (e.origin !== "https://forms.yandex.ru") return;
-  const d = typeof e.data === "string" ? e.data : JSON.stringify(e.data || "");
-  if (/submit|sent|success/i.test(d)) goal("lead");
+  // форма шлёт {"message":"sent"} только после успешной отправки
+  let d = e.data;
+  try { if (typeof d === "string") d = JSON.parse(d); } catch (err) { return; }
+  if (d && d.message === "sent") goal("lead");
 });
 
 // ----- Кнопка звука у видео с речью -----
